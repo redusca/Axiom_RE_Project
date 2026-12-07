@@ -1,0 +1,1786 @@
+[
+  {
+    "description": "  As a psychologist\n  I want emergency alerts to follow the agreed order and never be silently lost\n  So that every recipient is notified reliably",
+    "elements": [
+      {
+        "description": "",
+        "id": "emergency-alert-order,-delivery-log-and-retry;alerts-are-dispatched-in-the-agreed-order",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Alerts are dispatched in the agreed order",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 399000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "patient \"Andrei\" has a safety circle with 2 members",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:5"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "patient \"Andrei\" is linked to psychologist \"Dr. Chiorean\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:10"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "an emergency alert is triggered for \"Andrei\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:15"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "order",
+                      "channel"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "1",
+                      "Psychologist Dr. Chiorean"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "2",
+                      "Safety circle members"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "3",
+                      "TelVerde Antisuicid (Green Line) 0800 801 200"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "4",
+                      "112"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "the alert is sent to the following channels in order:",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:20"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-05",
+            "line": 6
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "emergency-alert-order,-delivery-log-and-retry;delivery-status-is-logged-and-a-failed-channel-is-retried",
+        "keyword": "Scenario Outline",
+        "line": 28,
+        "name": "Delivery status is logged and a failed channel is retried",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 78000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 20,
+            "name": "the \"Psychologist\" channel fails on the first attempt",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:25"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the delivery status of every channel is logged with a timestamp",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:35"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "the system retries the \"Psychologist\" channel up to 3 times",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:40"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "all the other channels are still notified",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:45"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-06",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "emergency-alert-order,-delivery-log-and-retry;delivery-status-is-logged-and-a-failed-channel-is-retried",
+        "keyword": "Scenario Outline",
+        "line": 29,
+        "name": "Delivery status is logged and a failed channel is retried",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 65699
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 20,
+            "name": "the \"Safety circle\" channel fails on the first attempt",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:25"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the delivery status of every channel is logged with a timestamp",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:35"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "the system retries the \"Safety circle\" channel up to 3 times",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:40"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "all the other channels are still notified",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:45"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-06",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "emergency-alert-order,-delivery-log-and-retry;delivery-status-is-logged-and-a-failed-channel-is-retried",
+        "keyword": "Scenario Outline",
+        "line": 30,
+        "name": "Delivery status is logged and a failed channel is retried",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 48999
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 20,
+            "name": "the \"TelVerde\" channel fails on the first attempt",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:25"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the delivery status of every channel is logged with a timestamp",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:35"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "the system retries the \"TelVerde\" channel up to 3 times",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:40"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "all the other channels are still notified",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:45"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-06",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "emergency-alert-order,-delivery-log-and-retry;delivery-status-is-logged-and-a-failed-channel-is-retried",
+        "keyword": "Scenario Outline",
+        "line": 31,
+        "name": "Delivery status is logged and a failed channel is retried",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 46299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 20,
+            "name": "the \"112\" channel fails on the first attempt",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:25"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "the delivery status of every channel is logged with a timestamp",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:35"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "the system retries the \"112\" channel up to 3 times",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:40"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "all the other channels are still notified",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:45"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-06",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "emergency-alert-order,-delivery-log-and-retry",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Emergency alert order, delivery log and retry",
+    "tags": [],
+    "uri": "features\\alert_dispatch.feature"
+  },
+  {
+    "description": "  As a patient\n  I want to be guided to help if a breathing exercise does not make me feel better\n  So that I do not stay alone with a worsening state",
+    "elements": [
+      {
+        "description": "",
+        "id": "support-after-a-breathing-exercise;patient-who-feels-worse-is-prompted-to-ask-for-help",
+        "keyword": "Scenario Outline",
+        "line": 14,
+        "name": "Patient who feels worse is prompted to ask for help",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 56000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the patient completed a breathing exercise",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "the patient rates the result as \"Worse\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:55"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "the app suggests using the Red Button or contacting the psychologist",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:60"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-26",
+            "line": 6
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "support-after-a-breathing-exercise;patient-who-feels-worse-is-prompted-to-ask-for-help",
+        "keyword": "Scenario Outline",
+        "line": 15,
+        "name": "Patient who feels worse is prompted to ask for help",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 34599
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the patient completed a breathing exercise",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:50"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "the patient rates the result as \"Better\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:55"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "the app does not show any emergency suggestion",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:65"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-26",
+            "line": 6
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "support-after-a-breathing-exercise",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Support after a breathing exercise",
+    "tags": [],
+    "uri": "features\\breathing_support.feature"
+  },
+  {
+    "description": "  As a patient in a mental health crisis\n  I want a Red Button on every screen with a very short confirmation\n  So that I can ask for help immediately without false alarms blocking real help",
+    "elements": [
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;red-button-is-visible-on-every-patient-screen",
+        "keyword": "Scenario Outline",
+        "line": 17,
+        "name": "Red Button is visible on every patient screen",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 58300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the patient is on the \"Home\" screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the Red Button is visible",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:80"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the Red Button can be reached in at most 1 tap",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:85"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-02",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;red-button-is-visible-on-every-patient-screen",
+        "keyword": "Scenario Outline",
+        "line": 18,
+        "name": "Red Button is visible on every patient screen",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 57199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the patient is on the \"Breathing\" screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the Red Button is visible",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:80"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the Red Button can be reached in at most 1 tap",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:85"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-02",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;red-button-is-visible-on-every-patient-screen",
+        "keyword": "Scenario Outline",
+        "line": 19,
+        "name": "Red Button is visible on every patient screen",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 63199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the patient is on the \"Diary\" screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the Red Button is visible",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:80"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the Red Button can be reached in at most 1 tap",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:85"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-02",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;red-button-is-visible-on-every-patient-screen",
+        "keyword": "Scenario Outline",
+        "line": 20,
+        "name": "Red Button is visible on every patient screen",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 51500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the patient is on the \"Task list\" screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the Red Button is visible",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:80"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the Red Button can be reached in at most 1 tap",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:85"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-02",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;red-button-is-visible-on-every-patient-screen",
+        "keyword": "Scenario Outline",
+        "line": 21,
+        "name": "Red Button is visible on every patient screen",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 42700
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the patient is on the \"Safety circle\" screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:75"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 12,
+            "name": "the Red Button is visible",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:80"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the Red Button can be reached in at most 1 tap",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:85"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-02",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;confirmation-step-with-a-timeout-protects-against-accidental-presses",
+        "keyword": "Scenario Outline",
+        "line": 31,
+        "name": "Confirmation step with a timeout protects against accidental presses",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 50299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "the patient presses the Red Button",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the patient confirms within 5 seconds",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:95"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-03",
+            "line": 23
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;confirmation-step-with-a-timeout-protects-against-accidental-presses",
+        "keyword": "Scenario Outline",
+        "line": 32,
+        "name": "Confirmation step with a timeout protects against accidental presses",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 49099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "the patient presses the Red Button",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the patient does not respond for 5 seconds",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:100"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-03",
+            "line": 23
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "red-button-and-accidental-press-confirmation;confirmation-step-with-a-timeout-protects-against-accidental-presses",
+        "keyword": "Scenario Outline",
+        "line": 33,
+        "name": "Confirmation step with a timeout protects against accidental presses",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 65299
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" is logged in on the mobile app",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:70"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "the patient presses the Red Button",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:90"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the patient selects \"Cancel\" on the prompt",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:105"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "an emergency alert is not triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:110"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-03",
+            "line": 23
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "red-button-and-accidental-press-confirmation",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Red Button and accidental-press confirmation",
+    "tags": [],
+    "uri": "features\\red_button.feature"
+  },
+  {
+    "description": "  As a patient\n  I want to manage who is alerted and what they can see\n  So that my privacy is respected according to my age",
+    "elements": [
+      {
+        "description": "",
+        "id": "safety-circle-and-age-differentiated-privacy;adult-patient-adds-a-member-who-must-accept-the-invitation",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Adult patient adds a member who must accept the invitation",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 140199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "patient \"Andrei\" is an adult",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:115"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "the patient adds the safety circle member \"Elena\" with a phone number",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:120"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 10,
+            "name": "an invitation is sent to \"Elena\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:125"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "\"Elena\" is shown as pending",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:130"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "\"Elena\" accepts the invitation",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:135"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "\"Elena\" is an active member of the safety circle",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:140"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-41",
+            "line": 6
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "safety-circle-and-age-differentiated-privacy;empty-safety-circle-shows-a-persistent-warning",
+        "keyword": "Scenario",
+        "line": 16,
+        "name": "Empty safety circle shows a persistent warning",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 85500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 17,
+            "name": "patient \"Andrei\" has no members in the safety circle",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:145"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 18,
+            "name": "the patient opens the home screen",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:150"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 19,
+            "name": "a persistent warning is displayed",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:155"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "the warning states that only emergency services and the psychologist will be alerted",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:160"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-42",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "safety-circle-and-age-differentiated-privacy;privacy-rules-depend-on-the-patient's-age",
+        "keyword": "Scenario Outline",
+        "line": 31,
+        "name": "Privacy rules depend on the patient's age",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 71500
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 24,
+            "name": "patient \"Ioana\" is 16 years old",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:165"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "a critical safety risk is recorded for the patient",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:170"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 26,
+            "name": "the legal guardians are notified automatically",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:175"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 27,
+            "name": "the guardians are informed of the general condition and the critical risks",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:180"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-44",
+            "line": 22
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "safety-circle-and-age-differentiated-privacy;privacy-rules-depend-on-the-patient's-age",
+        "keyword": "Scenario Outline",
+        "line": 32,
+        "name": "Privacy rules depend on the patient's age",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 33000
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 24,
+            "name": "patient \"Andrei\" is 25 years old",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:165"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 25,
+            "name": "a critical safety risk is recorded for the patient",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:170"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 26,
+            "name": "the legal guardians are not notified",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:185"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 27,
+            "name": "only the information authorized by the patient is shared",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:190"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-44",
+            "line": 22
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "safety-circle-and-age-differentiated-privacy",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Safety circle and age-differentiated privacy",
+    "tags": [],
+    "uri": "features\\safety_circle.feature"
+  },
+  {
+    "description": "  As a psychologist\n  I want the watch to detect a panic crisis and send the location even if the phone is off\n  So that a patient who hides during a crisis can still be found",
+    "elements": [
+      {
+        "description": "",
+        "id": "smartwatch-crisis-detection-and-gps-location;panic-pattern-is-detected-only-when-there-is-no-physical-exercise",
+        "keyword": "Scenario Outline",
+        "line": 19,
+        "name": "Panic pattern is detected only when there is no physical exercise",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 43099
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" wears a paired smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:195"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the heart rate is above 130 bpm for 3 minutes",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:200"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "the skin conductivity is above the personal threshold",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:205"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the accelerometer reports \"no physical exercise\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:210"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "the system evaluates the biometric data",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:215"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "a panic pattern is detected and the watch asks for confirmation",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:220"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-01",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "smartwatch-crisis-detection-and-gps-location;panic-pattern-is-detected-only-when-there-is-no-physical-exercise",
+        "keyword": "Scenario Outline",
+        "line": 20,
+        "name": "Panic pattern is detected only when there is no physical exercise",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 28300
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" wears a paired smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:195"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 11,
+            "name": "the heart rate is above 130 bpm for 3 minutes",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:200"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "the skin conductivity is above the personal threshold",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:205"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "the accelerometer reports \"running\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:210"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "the system evaluates the biometric data",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:215"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "no panic pattern is detected",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:225"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-01",
+            "line": 9
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "smartwatch-crisis-detection-and-gps-location;location-and-biometric-data-are-sent-with-the-phone-powered-off",
+        "keyword": "Scenario Outline",
+        "line": 31,
+        "name": "Location and biometric data are sent with the phone powered off",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 26600
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" wears a paired smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:195"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 24,
+            "name": "the patient's mobile phone is powered off",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:230"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "the paired smartwatch has \"LTE connectivity\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:235"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 26,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "the alert includes the exact GPS location and the biometric data from the smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:240"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-04",
+            "line": 22
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "smartwatch-crisis-detection-and-gps-location;location-and-biometric-data-are-sent-with-the-phone-powered-off",
+        "keyword": "Scenario Outline",
+        "line": 32,
+        "name": "Location and biometric data are sent with the phone powered off",
+        "steps": [
+          {
+            "result": {
+              "status": "pending",
+              "duration": 25199
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "patient \"Andrei\" wears a paired smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:195"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 24,
+            "name": "the patient's mobile phone is powered off",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:230"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "the paired smartwatch has \"eSIM connectivity\"",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:235"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 26,
+            "name": "an emergency alert is triggered",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:30"
+            }
+          },
+          {
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "the alert includes the exact GPS location and the biometric data from the smartwatch",
+            "match": {
+              "location": "features\\step_definitions\\steps.js:240"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@FR-04",
+            "line": 22
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "smartwatch-crisis-detection-and-gps-location",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Smartwatch crisis detection and GPS location",
+    "tags": [],
+    "uri": "features\\wearable.feature"
+  }
+]

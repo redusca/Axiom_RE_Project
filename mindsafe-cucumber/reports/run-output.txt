@@ -1,0 +1,57 @@
+
+> mindsafe-cucumber@1.0.0 test
+> cucumber-js
+
+P---P----P----P----P----P--P--P---P---P---P---P---P---P---P---P-----P---P---P---P-----P-----P----P----
+
+Pending scenarios:
+  1) Alerts are dispatched in the agreed order # features/alert_dispatch.feature:7
+       Given patient "Andrei" has a safety circle with 2 members # features/step_definitions/steps.js:5
+  2) Delivery status is logged and a failed channel is retried # features/alert_dispatch.feature:28
+       Given the "Psychologist" channel fails on the first attempt # features/step_definitions/steps.js:25
+  3) Delivery status is logged and a failed channel is retried # features/alert_dispatch.feature:29
+       Given the "Safety circle" channel fails on the first attempt # features/step_definitions/steps.js:25
+  4) Delivery status is logged and a failed channel is retried # features/alert_dispatch.feature:30
+       Given the "TelVerde" channel fails on the first attempt # features/step_definitions/steps.js:25
+  5) Delivery status is logged and a failed channel is retried # features/alert_dispatch.feature:31
+       Given the "112" channel fails on the first attempt # features/step_definitions/steps.js:25
+  6) Patient who feels worse is prompted to ask for help # features/breathing_support.feature:14
+       Given the patient completed a breathing exercise # features/step_definitions/steps.js:50
+  7) Patient who feels worse is prompted to ask for help # features/breathing_support.feature:15
+       Given the patient completed a breathing exercise # features/step_definitions/steps.js:50
+  8) Red Button is visible on every patient screen # features/red_button.feature:17
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  9) Red Button is visible on every patient screen # features/red_button.feature:18
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  10) Red Button is visible on every patient screen # features/red_button.feature:19
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  11) Red Button is visible on every patient screen # features/red_button.feature:20
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  12) Red Button is visible on every patient screen # features/red_button.feature:21
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  13) Confirmation step with a timeout protects against accidental presses # features/red_button.feature:31
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  14) Confirmation step with a timeout protects against accidental presses # features/red_button.feature:32
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  15) Confirmation step with a timeout protects against accidental presses # features/red_button.feature:33
+       Given patient "Andrei" is logged in on the mobile app # features/step_definitions/steps.js:70
+  16) Adult patient adds a member who must accept the invitation # features/safety_circle.feature:7
+       Given patient "Andrei" is an adult # features/step_definitions/steps.js:115
+  17) Empty safety circle shows a persistent warning # features/safety_circle.feature:16
+       Given patient "Andrei" has no members in the safety circle # features/step_definitions/steps.js:145
+  18) Privacy rules depend on the patient's age # features/safety_circle.feature:31
+       Given patient "Ioana" is 16 years old # features/step_definitions/steps.js:165
+  19) Privacy rules depend on the patient's age # features/safety_circle.feature:32
+       Given patient "Andrei" is 25 years old # features/step_definitions/steps.js:165
+  20) Panic pattern is detected only when there is no physical exercise # features/wearable.feature:19
+       Given patient "Andrei" wears a paired smartwatch # features/step_definitions/steps.js:195
+  21) Panic pattern is detected only when there is no physical exercise # features/wearable.feature:20
+       Given patient "Andrei" wears a paired smartwatch # features/step_definitions/steps.js:195
+  22) Location and biometric data are sent with the phone powered off # features/wearable.feature:31
+       Given patient "Andrei" wears a paired smartwatch # features/step_definitions/steps.js:195
+  23) Location and biometric data are sent with the phone powered off # features/wearable.feature:32
+       Given patient "Andrei" wears a paired smartwatch # features/step_definitions/steps.js:195
+
+23 scenarios (23 pending)
+102 steps (79 skipped, 23 pending)
+0m 0.181s (0m 0.004s executing your code)
