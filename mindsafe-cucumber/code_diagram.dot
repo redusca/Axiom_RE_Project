@@ -36,16 +36,19 @@ digraph G {
  edge [dir=forward, arrowhead=vee, style=dashed, taillabel=""];
  R26 -> R02 [label="&laquo;deriveReqt&raquo;"];
  R41 -> R44 [label="&laquo;deriveReqt&raquo;"];
+ /* FIX: plain dashed links from the note, no arrow, no label */
+ edge [dir=none, arrowhead=none, arrowtail=none, style=dashed, label="", taillabel=""];
  N1 -> R04;
  N1 -> R05;
  N1 -> R44;
+ edge [dir=forward, arrowhead=vee, style=dashed, taillabel=""];
  edge [dir=back, arrowtail=vee, style=dashed, taillabel=""];
  R01 -> B1 [label="&laquo;satisfy&raquo;"];
  R04 -> B1 [label="&laquo;satisfy&raquo;"];
  R05 -> B2 [label="&laquo;satisfy&raquo;"];
  R06 -> B2 [label="&laquo;satisfy&raquo;"];
  R04 -> B2 [label="&laquo;satisfy&raquo;"];
- R44 -> B2 [label="&laquo;satisfy&raquo;"]
+ R44 -> B2 [label="&laquo;satisfy&raquo;"];
  R41 -> B3 [label="&laquo;satisfy&raquo;"];
  R42 -> B3 [label="&laquo;satisfy&raquo;"];
  R44 -> B3 [label="&laquo;satisfy&raquo;"];
